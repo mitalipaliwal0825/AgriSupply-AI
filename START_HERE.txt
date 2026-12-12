@@ -1,0 +1,29 @@
+START HERE — AI AGRICULTURAL SUPPLY CHAIN PROJECT
+
+I added RUN_PROJECT.command to make startup safer on macOS.
+
+WHAT IT DOES
+- Uses this project's own .venv, not your global Python packages.
+- Installs requirements only if key packages are missing.
+- Retrains the models with the scikit-learn version installed locally (helps prevent .pkl version mismatch errors).
+- Runs the automated tests.
+- Starts the Streamlit dashboard.
+
+HOW TO USE
+1. Extract this ZIP fully.
+2. Open the extracted AI_Agriculture_Supply_Chain folder in Finder or VS Code.
+3. Double-click RUN_PROJECT.command. If blocked, right-click it and choose Open.
+4. Leave Terminal open. Open the local Streamlit address printed there (usually http://localhost:8501).
+5. Stop the app with Control+C in Terminal.
+
+If macOS does not allow double-clicking, run in VS Code Terminal from the project folder:
+chmod +x RUN_PROJECT.command
+./RUN_PROJECT.command
+
+First-time package installation needs an internet connection. If pip reports a network/DNS error, reconnect and rerun the same command. Do not reinstall packages manually every time.
+
+VALIDATION PERFORMED WHILE PACKAGING
+- Python compile check passed.
+- Automated tests: 12 passed.
+- Model retraining completed successfully in this build environment.
+- Streamlit browser rendering was not tested in this build environment, so confirm the page opens on your Mac.

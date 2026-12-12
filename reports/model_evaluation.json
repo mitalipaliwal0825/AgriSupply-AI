@@ -1,0 +1,52 @@
+{
+  "dataset": "data/agriculture_supply_chain.csv",
+  "dataset_type": "synthetic",
+  "records": 300,
+  "columns": 12,
+  "split": "80/20, random_state=42",
+  "cv": "5-fold shuffled CV on training partition; selection by CV MAE",
+  "features": [
+    "crop",
+    "region",
+    "month",
+    "temperature",
+    "rainfall",
+    "supply",
+    "distance_km",
+    "transport_cost",
+    "storage_days"
+  ],
+  "excluded_columns": [
+    "demand",
+    "spoilage_rate",
+    "wastage"
+  ],
+  "caveats": [
+    "Synthetic data only; scores do not establish real-world performance.",
+    "Supply and transport cost may not be available at a real demand forecast cutoff.",
+    "Selected models are chosen by cross-validation MAE; the held-out test split is used for final reporting only."
+  ],
+  "targets": {
+    "demand": {
+      "selected_algorithm": "Linear Regression",
+      "selected_test_metrics": {
+        "test_mae": 15.547205767204394,
+        "test_rmse": 20.064737072433324,
+        "test_r2": 0.7717483932008022
+      },
+      "test_rows": 60,
+      "train_rows": 240
+    },
+    "spoilage_rate": {
+      "selected_algorithm": "Linear Regression",
+      "selected_test_metrics": {
+        "test_mae": 0.020748282504056772,
+        "test_rmse": 0.025708453227617844,
+        "test_r2": 0.7696150058901464
+      },
+      "test_rows": 60,
+      "train_rows": 240
+    }
+  },
+  "model_comparison_csv": "reports/model_comparison.csv"
+}

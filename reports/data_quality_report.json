@@ -1,0 +1,257 @@
+{
+  "records": 300,
+  "columns": 12,
+  "missing_values": {
+    "crop": 0,
+    "region": 0,
+    "month": 0,
+    "temperature": 0,
+    "rainfall": 0,
+    "demand": 0,
+    "supply": 0,
+    "distance_km": 0,
+    "transport_cost": 0,
+    "storage_days": 0,
+    "spoilage_rate": 0,
+    "wastage": 0
+  },
+  "exact_duplicate_rows": 0,
+  "crops": [
+    "Cabbage",
+    "Carrot",
+    "Onion",
+    "Potato",
+    "Tomato"
+  ],
+  "regions": [
+    "East",
+    "North",
+    "South",
+    "West"
+  ],
+  "numeric_summary": {
+    "month": {
+      "count": 300.0,
+      "mean": 6.24,
+      "std": 3.5530946518987037,
+      "min": 1.0,
+      "25%": 3.0,
+      "50%": 6.0,
+      "75%": 9.0,
+      "max": 12.0
+    },
+    "temperature": {
+      "count": 300.0,
+      "mean": 26.30666666666667,
+      "std": 6.652926196706099,
+      "min": 15.1,
+      "25%": 20.7,
+      "50%": 25.95,
+      "75%": 32.025,
+      "max": 37.8
+    },
+    "rainfall": {
+      "count": 300.0,
+      "mean": 130.798,
+      "std": 72.72986254411333,
+      "min": 0.1,
+      "25%": 69.25,
+      "50%": 133.55,
+      "75%": 194.8,
+      "max": 249.9
+    },
+    "demand": {
+      "count": 300.0,
+      "mean": 118.41066666666666,
+      "std": 37.20374373700921,
+      "min": 20.0,
+      "25%": 91.57499999999999,
+      "50%": 118.4,
+      "75%": 143.5,
+      "max": 233.8
+    },
+    "supply": {
+      "count": 300.0,
+      "mean": 113.78566666666666,
+      "std": 42.275636712180805,
+      "min": 13.9,
+      "25%": 84.05,
+      "50%": 110.0,
+      "75%": 143.625,
+      "max": 246.3
+    },
+    "distance_km": {
+      "count": 300.0,
+      "mean": 273.7733333333333,
+      "std": 132.90490712038368,
+      "min": 21.0,
+      "25%": 169.0,
+      "50%": 284.0,
+      "75%": 377.25,
+      "max": 499.0
+    },
+    "transport_cost": {
+      "count": 300.0,
+      "mean": 684.9676666666667,
+      "std": 367.8300492150881,
+      "min": 33.35,
+      "25%": 404.26,
+      "50%": 684.135,
+      "75%": 921.4975000000001,
+      "max": 1624.06
+    },
+    "storage_days": {
+      "count": 300.0,
+      "mean": 6.316666666666666,
+      "std": 3.4480941692800338,
+      "min": 1.0,
+      "25%": 3.0,
+      "50%": 7.0,
+      "75%": 9.0,
+      "max": 12.0
+    },
+    "spoilage_rate": {
+      "count": 300.0,
+      "mean": 0.10322333333333333,
+      "std": 0.055319142080210576,
+      "min": 0.02,
+      "25%": 0.058499999999999996,
+      "50%": 0.099,
+      "75%": 0.14325,
+      "max": 0.237
+    },
+    "wastage": {
+      "count": 300.0,
+      "mean": 11.659666666666666,
+      "std": 7.670584469859716,
+      "min": 0.9,
+      "25%": 5.375,
+      "50%": 10.6,
+      "75%": 16.325,
+      "max": 44.5
+    }
+  },
+  "numeric_correlations": {
+    "month": {
+      "month": 1.0,
+      "temperature": 0.037,
+      "rainfall": -0.068,
+      "demand": 0.128,
+      "supply": 0.098,
+      "distance_km": -0.046,
+      "transport_cost": -0.024,
+      "storage_days": -0.011,
+      "spoilage_rate": -0.021,
+      "wastage": 0.034
+    },
+    "temperature": {
+      "month": 0.037,
+      "temperature": 1.0,
+      "rainfall": -0.02,
+      "demand": 0.071,
+      "supply": 0.061,
+      "distance_km": -0.066,
+      "transport_cost": -0.022,
+      "storage_days": -0.061,
+      "spoilage_rate": 0.068,
+      "wastage": 0.063
+    },
+    "rainfall": {
+      "month": -0.068,
+      "temperature": -0.02,
+      "rainfall": 1.0,
+      "demand": 0.039,
+      "supply": 0.038,
+      "distance_km": 0.106,
+      "transport_cost": 0.12,
+      "storage_days": -0.044,
+      "spoilage_rate": -0.005,
+      "wastage": 0.012
+    },
+    "demand": {
+      "month": 0.128,
+      "temperature": 0.071,
+      "rainfall": 0.039,
+      "demand": 1.0,
+      "supply": 0.861,
+      "distance_km": -0.036,
+      "transport_cost": 0.01,
+      "storage_days": -0.011,
+      "spoilage_rate": -0.001,
+      "wastage": 0.467
+    },
+    "supply": {
+      "month": 0.098,
+      "temperature": 0.061,
+      "rainfall": 0.038,
+      "demand": 0.861,
+      "supply": 1.0,
+      "distance_km": -0.031,
+      "transport_cost": 0.001,
+      "storage_days": -0.026,
+      "spoilage_rate": -0.036,
+      "wastage": 0.513
+    },
+    "distance_km": {
+      "month": -0.046,
+      "temperature": -0.066,
+      "rainfall": 0.106,
+      "demand": -0.036,
+      "supply": -0.031,
+      "distance_km": 1.0,
+      "transport_cost": 0.895,
+      "storage_days": 0.057,
+      "spoilage_rate": 0.07,
+      "wastage": 0.036
+    },
+    "transport_cost": {
+      "month": -0.024,
+      "temperature": -0.022,
+      "rainfall": 0.12,
+      "demand": 0.01,
+      "supply": 0.001,
+      "distance_km": 0.895,
+      "transport_cost": 1.0,
+      "storage_days": 0.021,
+      "spoilage_rate": 0.057,
+      "wastage": 0.04
+    },
+    "storage_days": {
+      "month": -0.011,
+      "temperature": -0.061,
+      "rainfall": -0.044,
+      "demand": -0.011,
+      "supply": -0.026,
+      "distance_km": 0.057,
+      "transport_cost": 0.021,
+      "storage_days": 1.0,
+      "spoilage_rate": 0.892,
+      "wastage": 0.711
+    },
+    "spoilage_rate": {
+      "month": -0.021,
+      "temperature": 0.068,
+      "rainfall": -0.005,
+      "demand": -0.001,
+      "supply": -0.036,
+      "distance_km": 0.07,
+      "transport_cost": 0.057,
+      "storage_days": 0.892,
+      "spoilage_rate": 1.0,
+      "wastage": 0.791
+    },
+    "wastage": {
+      "month": 0.034,
+      "temperature": 0.063,
+      "rainfall": 0.012,
+      "demand": 0.467,
+      "supply": 0.513,
+      "distance_km": 0.036,
+      "transport_cost": 0.04,
+      "storage_days": 0.711,
+      "spoilage_rate": 0.791,
+      "wastage": 1.0
+    }
+  },
+  "dataset_type": "synthetic"
+}

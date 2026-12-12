@@ -1,0 +1,12 @@
+MAC QUICK START
+1. Open the AI_Agriculture_Supply_Chain folder in Finder.
+2. Double-click RUN_PROJECT.command. If macOS blocks it, right-click > Open.
+3. On first run, it creates .venv and installs packages (internet is needed).
+4. It refreshes model files for your installed scikit-learn version, runs tests, then opens Streamlit.
+5. Keep the Terminal window open while presenting. Press Control+C to stop.
+
+If double-click does not run, open VS Code terminal in this folder and run:
+chmod +x RUN_PROJECT.command
+./RUN_PROJECT.command
+
+If package installation fails, check internet connection and rerun ./RUN_PROJECT.command. Do not delete the project data/models manually.
