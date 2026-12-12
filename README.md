@@ -1,92 +1,153 @@
-# AI-Driven Agricultural Supply Chain Optimization
+# 🌾 AgriSupply AI – AI-Driven Agricultural Supply Chain Optimization
 
-A third-year B.Tech CSE mini project demonstrating demand and spoilage-rate regression, transparent inventory calculations, and an interactive Streamlit dashboard.
+AgriSupply AI is a machine learning-based agricultural supply chain optimization prototype designed to support better inventory planning and reduce potential food spoilage.
 
-> **Important limitation:** The supplied dataset has 300 synthetic records. Metrics describe a held-out split of generated data only and do not establish real-world forecasting performance. Recommendations use illustrative rules; this project does not mathematically optimise routes or total cost.
+The application uses machine learning models to predict agricultural demand and spoilage rates, then generates actionable recommendations to help users make informed procurement and inventory decisions.
 
-## Features
-- Validates dataset schema, missing values, duplicate records, ranges, and categories.
-- Compares Linear Regression, Decision Tree, Random Forest, and a mean baseline for demand and spoilage.
-- Uses one-hot encoding for crop and region, 5-fold CV on training data, and a fixed 80/20 hold-out split.
-- Selects the candidate with lowest training-partition CV MAE and saves the selected model pipelines.
-- Estimates target stock, wastage, usable supply, shortage, surplus, and procurement quantity.
-- Dashboard charts and scenario-based recommendations.
-- Automated tests and reproducible reports/plots.
+## 🚀 Features
 
-## Project structure
+- **Demand Prediction:** Predicts expected agricultural product demand using a trained machine learning model.
+- **Spoilage Prediction:** Estimates potential spoilage rates to support better inventory planning.
+- **Smart Recommendations:** Generates procurement and inventory recommendations based on prediction results.
+- **Interactive Dashboard:** Displays predictions, recommendations, dataset insights, and model performance.
+- **Model Evaluation:** Provides model comparison and evaluation metrics.
+- **Data Validation:** Checks input dataset quality before processing.
+
+## 🛠️ Tech Stack
+
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Frontend / Dashboard | Streamlit |
+| Data Processing | Pandas |
+| Machine Learning | Scikit-learn |
+| Model Storage | Joblib |
+| Data Visualization | Matplotlib |
+| Dataset | CSV |
+
+## 📂 Project Structure
+
 ```text
 AI_Agriculture_Supply_Chain/
+│
 ├── app.py
 ├── train_model.py
-├── analyze_data.py
+│
+├── src/
+│   ├── data_validation.py
+│   ├── model_utils.py
+│   └── decision_engine.py
+│
+├── data/
+│   └── agriculture_supply_chain.csv
+│
+├── models/
+│   ├── demand_model.pkl
+│   └── spoilage_rate_model.pkl
+│
+├── reports/
+│   ├── model_evaluation.json
+│   ├── model_comparison.csv
+│   └── figures/
+│
 ├── requirements.txt
-├── data/agriculture_supply_chain.csv
-├── models/demand_model.pkl
-├── models/spoilage_model.pkl
-├── src/data_validation.py
-├── src/model_utils.py
-├── src/decision_engine.py
-├── tests/test_project.py
-└── reports/
-    ├── model_evaluation.json
-    ├── model_comparison.csv
-    ├── data_quality_report.json
-    └── figures/
+└── README.md
 ```
 
-## Setup (macOS/Linux)
-Run these commands from this project folder:
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
+
 ```bash
-python3 -m venv .venv
+git clone https://github.com/mitalipaliwal0825/AgriSupply-AI.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd AgriSupply-AI
+```
+
+### 3. Create a virtual environment
+
+```bash
+python3.11 -m venv .venv
+```
+
+### 4. Activate the environment
+
+**For macOS / Linux:**
+
+```bash
 source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python train_model.py
-python analyze_data.py
-python -m pytest -q
-streamlit run app.py
 ```
 
-## Setup (Windows PowerShell)
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python train_model.py
-python analyze_data.py
-python -m pytest -q
-streamlit run app.py
+### 5. Install dependencies
+
+```bash
+pip install -r requirements.txt
 ```
 
-Streamlit prints a local address in the terminal; open that address in a browser. The models are not retrained when the dashboard starts. Run `python train_model.py` only when retraining is wanted.
+### 6. Train the machine learning models
 
-## Methodology
-- The CSV has 300 synthetic rows and 12 columns.
-- `demand`, `spoilage_rate`, and `wastage` are not model input features. `wastage` is derived/related to supply and spoilage and is excluded to reduce leakage risk.
-- Current input features are crop, region, month, temperature, rainfall, supply, distance, transport cost, and storage days. Supply and transport cost may not be available at every real demand forecast cutoff; reconsider them before production use.
-- Crop and region are one-hot encoded within the saved scikit-learn pipeline. Unseen categories are tolerated by the encoder.
-- Model selection uses cross-validation MAE on the training partition. The test split is held out for final metrics. With only 300 synthetic rows and one split, these results are illustrative.
+```bash
+python train_model.py
+```
 
-## Decision formulas
-- Target stock = predicted demand × (1 + safety-stock percentage / 100).
-- Expected wastage = gross supply × predicted spoilage rate.
-- Expected usable supply = gross supply − expected wastage.
-- Shortage = max(0, target stock − expected usable supply).
-- Surplus = max(0, expected usable supply − target stock).
-- Suggested procurement = estimated shortage.
+### 7. Run the Streamlit application
 
-Inventory (85% / 125%), spoilage (10% / 20%), and transport distance (300 km) thresholds are illustrative assumptions, not industry standards. Transport cost is displayed as an input; no cost minimisation or route optimisation is performed.
+```bash
+python -m streamlit run app.py
+```
 
-## Reports
-- `reports/model_comparison.csv`: per-algorithm train/test metrics and CV MAE.
-- `reports/model_evaluation.json`: selected models and caveats.
-- `reports/data_quality_report.json`: data-quality summary and descriptive statistics.
-- `reports/figures/`: distribution, correlation, and actual-vs-predicted plots.
+The application will open in your browser.
 
-Metrics: MAE is mean absolute error; RMSE is the square root of mean squared error and penalises larger errors more heavily; R² compares model performance with a mean-prediction baseline and may be negative.
+## 🧠 Machine Learning Approach
 
-## Tests and known limitations
-The test suite checks validation, edge cases, decision arithmetic, model loading/prediction, repeatability, and unseen categories. The current execution environment used for this package did not have Streamlit installed, so a browser-driven visual smoke test could not be run here. Install requirements and run `streamlit run app.py` locally to verify browser rendering.
+The project uses separate machine learning models for two prediction tasks:
 
-Other limitations: synthetic data, small sample, a single held-out split, possible forecast-time feature availability issues, no external validation, no live weather/market/sensor/GPS integration, and no mathematical optimiser. Only load trusted `.pkl` model files because Joblib uses pickle-based persistence.
+1. **Demand Forecasting:** Estimates the expected demand for agricultural products.
+2. **Spoilage Rate Prediction:** Estimates the spoilage rate to help identify potential inventory risks.
+
+The prediction outputs are passed to a rule-based decision engine that generates recommendations related to procurement and inventory management.
+
+## 📊 Dashboard Modules
+
+- Overview and Recommendations
+- Prediction Details
+- Dataset Insights
+- Model Performance
+
+## 🎯 Project Objective
+
+The primary objective is to demonstrate how machine learning can support agricultural supply chain decision-making by providing demand estimates, spoilage predictions, and inventory-related recommendations.
+
+## 🔮 Future Improvements
+
+- Integrate real-time agricultural market data.
+- Develop a React-based frontend.
+- Build a FastAPI backend for model serving.
+- Integrate a MongoDB database.
+- Explore advanced time-series forecasting techniques.
+- Add real-time weather and transportation data.
+- Develop more advanced cost and route optimization features.
+
+## ⚠️ Limitations
+
+- The current prototype uses a synthetic dataset.
+- Predictions depend on the quality and patterns of the training data.
+- Recommendations are generated using predefined rules.
+- The system does not currently use live market, weather, or sensor data.
+
+## 👩‍💻 Author
+
+**Mitali Paliwal**
+
+B.Tech – Computer and Communication Engineering  
+Manipal University Jaipur
+
+GitHub: [@mitalipaliwal0825](https://github.com/mitalipaliwal0825)
+
+---
+
+*Built as an academic machine learning project to explore AI-driven agricultural supply chain decision-making.*
